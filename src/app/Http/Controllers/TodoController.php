@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Http\Controllers;
+//4
+use App\Todo;
+
+//use Illuminate\Http\Request;
+
+class TodoController extends Controller
+{
+     // <ここから2>
+    public function index()
+    {
+        //dd('Hello World!');追記2
+        
+        // 追加4
+        $todo = new Todo();
+        //todosテーブルのレコードを全件取得するための実装4
+         $todos = $todo->all();
+         //dd()デバック単語
+         //dd($todos);
+
+        return view('todo.index'); // 3
+    }
+    // <ここまで2>
+}
+
+

@@ -29,7 +29,7 @@ appに「tabase/migrations/{作成日時}_create_todos_table.php」
 
  実行
 appで
-「php artisan migrate」
+「php artisan migrate」　コントローラーコマンド
 dbで
 mysql> use laravel_app;
 mysql> DESC todos;
@@ -57,6 +57,13 @@ php artisan make:seeder TodoSeeder
 php artisan db:seed
 
 ＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
-一覧画面の準備
+一覧画面の準備　wed
 get メソッドが必要なので、api.phpに記述
 ＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+一覧画面を表示 wed
+「php artisan make:controller TodoController」コントローラーコマンド
+htmlを追加　resources/views/todo/index.blade.php
+＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+ModelのClassを作成し、データベースのテーブルとマッピング4
+php artisan make:model Todo
+
