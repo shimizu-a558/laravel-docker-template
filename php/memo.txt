@@ -1,0 +1,47 @@
+メモ
+appコンテナ内　ー＞　ドッカ―
+dbコンテナ内　ー＞　mySQL
+
+
+
+
+appコンテナにdocker-compose exec app bash
+で移動
+
+マイグレーションファイルの作成
+ create table`todos`(
+`id` bigint(20) unsigned not null primary key auto_increment,
+`content` varchar(255) not null,
+`created_at` timestamp null,
+`updated_at` timestamp null
+);
+
+↑「php artisan make:migration create_todos_table」
+
+
+appに「tabase/migrations/{作成日時}_create_todos_table.php」
+誕生。
+
+カラムが表示される
+ public function up()この中に実行内容を記載
+
+
+ 実行
+appで
+「php artisan migrate」
+dbで
+mysql> use laravel_app;
+mysql> DESC todos;
+
+＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+もし削除したい場合は
+   public function down()
+    {
+        Schema::dropIfExists('todos');
+    }
+で削除。upがあるなら逆もしかり
+＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+
+app
+「php artisan migrate:rollback(再読み込み)」
+
