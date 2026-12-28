@@ -55,3 +55,8 @@ php artisan make:seeder TodoSeeder
 
 登録、実行
 php artisan db:seed
+
+＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+一覧画面の準備
+get メソッドが必要なので、api.phpに記述
+＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
