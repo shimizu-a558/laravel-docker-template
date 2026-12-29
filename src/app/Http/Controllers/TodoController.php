@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 //4
 use App\Todo;
+use Illuminate\Http\Request; // 追記
 
 //use Illuminate\Http\Request;
 
@@ -30,9 +31,28 @@ class TodoController extends Controller
 public function create()
 {
       // TODO: 第1引数を指定
-    return view('todo.create'); // 追記
+    return view('todo.create'); // 追記11
    
 // dd('新規作成画面のルート実行！');
+/*'todo.create' を入れる理由は、Laravelの view() 関数が
+「resources/views/ フォルダの中にある todo フォルダ内の create.blade.php」
+を探しに行くというルールになっているからです。
+*/
+}
+public function store(Request $request)
+{
+    $content = $request->input('content'); // 追記13
+//メソッドインジェクション
+    dd($content); // 追記13
+    
+
+    // 1. todosテーブルの1レコードを表すTodoクラスをインスタンス化
+    $todo = new Todo(); 
+    // 2. Todoインスタンスのカラム名のプロパティに保存したい値を代入
+    $todo->content = $content;
+    // 3. Todoインスタンスの`->save()`を実行してオブジェクトの状態をDBに保存するINSERT文を実行
+    $todo->save();
+    return redirect()->route('todo.index'); // 追記
 }
 
 }
