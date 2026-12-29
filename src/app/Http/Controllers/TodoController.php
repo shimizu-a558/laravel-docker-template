@@ -41,15 +41,34 @@ public function create()
 }
 public function store(Request $request)
 {
-    $content = $request->input('content'); // 追記13
+    //$content = $request->input('content'); // 追記13
+    $inputs = $request->all(); // 変更14
 //メソッドインジェクション
+    /*
     dd($content); // 追記13
+    dd($inputs); // 追記14
     
+    $content  = $request->input('content');
+    $title    = $request->input('title');
+    $location = $request->input('location');
+    $deadline = $request->input('deadline');
+    $category = $request->input('category');
 
+*/
     // 1. todosテーブルの1レコードを表すTodoクラスをインスタンス化
     $todo = new Todo(); 
+    //$todo->user_id = Auth::id(); // ログインしている攻撃者のユーザID：2を代入
     // 2. Todoインスタンスのカラム名のプロパティに保存したい値を代入
-    $todo->content = $content;
+    //$todo->content = $content;14
+    //$todo->content = $inputs['content']; // 変更14
+    $todo->fill($inputs); // 変更
+    /*
+    $todo->title    = $title;
+    $todo->location = $location;
+    $todo->deadline = $deadline;
+    $todo->category = $category;
+    $todo->save();
+    */
     // 3. Todoインスタンスの`->save()`を実行してオブジェクトの状態をDBに保存するINSERT文を実行
     $todo->save();
     return redirect()->route('todo.index'); // 追記
