@@ -1,5 +1,5 @@
 <?php
-
+//TodoController
 namespace App\Http\Controllers;
 //4
 use App\Todo;
@@ -20,7 +20,8 @@ class TodoController extends Controller
          //dd()デバック単語
          //dd($todos);
 
-        return view('todo.index'); // 3
+        //return view('todo.index'); // 3
+        return view('todo.index', ['todos' => $todos]);
     }
     // <ここまで2>
 }

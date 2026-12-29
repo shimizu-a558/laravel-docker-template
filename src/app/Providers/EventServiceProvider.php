@@ -1,5 +1,5 @@
 <?php
-
+//EventServiceProvider
 namespace App\Providers;
 
 use Illuminate\Auth\Events\Registered;

@@ -1,5 +1,5 @@
 <?php
-
+//src/routes/console.php
 use Illuminate\Foundation\Inspiring;
 
 /*
