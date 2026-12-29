@@ -12,7 +12,7 @@
   <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
 </head>
 <body>
-   <!-- 追加 -->
+   <!-- 追加 10-->
   <div id="app">
     <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
       <div class="container">
@@ -30,11 +30,21 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-md-8">
+            <!-- ここから 10-->
+              <!-- href属性にURL追記 -->
+               <a class="btn btn-success" href="http://localhost:8080/todo/create">ToDoを追加</a>
+               </p>
+            <!-- ここまで 10-->
             <div class="card">
               <div class="card-header">
                 ToDo一覧
               </div>
               <div class="list-group list-group-flush">
+                @foreach ($todos as $todo)
+                  <div class="d-flex align-items-center p-2">
+                    <span class="col-9">{{ $todo->content }}</span>
+                  </div>
+                @endforeach
               </div>
             </div>
           </div>
